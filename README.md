@@ -11,7 +11,7 @@ Each tool is a single HTML file. Open it in any web browser, or save it and use 
 | [Clay Image Press](clay-image-press/) | Texture trays and rollers for polymer clay, from a picture | P1.1 |
 | [Block Print Studio](block-print-studio/) | 3D-printable block printing plates, like lino or woodcut blocks | P1 |
 | [Lithophane Studio](lithophane-studio/) | Lithophane picture plates, standing or hanging, and card-tile curtains | P1 |
-| [Litholantern Studio](litholantern-studio/) | Lithophane ornaments and lanterns that glow when lit from inside, with text | P2 |
+| [Litholantern Studio](litholantern-studio/) | Lithophane ornaments and lanterns that glow when lit from inside, with text, including two-sided paddle shapes | V1.0 |
 
 All of these are in testing ("P" versions). Expect rough edges.
 

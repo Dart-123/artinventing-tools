@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
 =========================================================================================
-  LITHOLANTERN STUDIO  P2
+  LITHOLANTERN STUDIO  V1.0
   Design 3D printable lithophane ornaments and lanterns: shells with image windows
   that glow when lit from inside, frames, surface patterns, a twist-lock light cap.
 
@@ -55,7 +55,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>P2 Litholantern Studio</title>
+<title>Litholantern Studio V1.0</title>
 <meta name="claude:search" content="A design tool for 3D printable lithophane Christmas ornaments and tealight lanterns. Choose a shell shape, add image windows that glow when lit from inside, frames and surface patterns, check overhangs, preview lit in 3D and download STL files for FDM printing.">
 <meta name="author" content="Andrew Rokeby-Thomas, artinventing.com; code by Claude (Anthropic)">
 <meta name="license" content="CC BY-NC-SA 4.0">
@@ -128,7 +128,7 @@ dl.st dt{color:var(--mute)}dl.st dd{margin:0;font-weight:600;text-align:right;fo
 </style>
 <div id="app">
 <header>
-  <h1><span style="font-weight:500;opacity:.7;margin-right:6px">P2</span>Litho<b>lantern</b> Studio</h1>
+  <h1>Litho<b>lantern</b> Studio <span style="font-weight:500;opacity:.7;margin-left:4px;font-size:.8em">V1.0</span></h1>
   <input type="text" id="dname" aria-label="Design name" title="Design name (used for file names)" value="My ornament" style="background:#2b3347;color:#fff;border-color:#4a5368;width:190px">
   <button id="bUndo" title="Undo (Ctrl+Z)">Undo</button>
   <button id="bRedo" title="Redo (Ctrl+Y)">Redo</button>
@@ -146,6 +146,8 @@ dl.st dt{color:var(--mute)}dl.st dd{margin:0;font-weight:600;text-align:right;fo
   <section data-p="surface" hidden><div id="f-surface"></div></section>
   <section data-p="images" hidden>
     <h2>Window layout</h2>
+    <button id="bFitWin" class="pri" style="width:100%">Largest windows that fit</button>
+    <p class="note">Sizes the windows to the fullest part of this shell, for the number of windows set below. Use it again after changing the shape, size or number of windows.</p>
     <div id="f-win"></div>
     <h2>Pictures</h2>
     <div class="drop" id="drop">Drop pictures here, or click to choose<br><small>JPG or PNG. With several, they go round the windows in order.</small></div>
@@ -178,10 +180,17 @@ dl.st dt{color:var(--mute)}dl.st dd{margin:0;font-weight:600;text-align:right;fo
     <p class="note">A lithophane is a picture made of thickness: thin wall lets light through (bright), thick wall blocks it (dark). Here the picture is in the side walls of a shell, which print upright, so the thickness changes smoothly along each layer instead of in steps.</p>
     <h2>Pictures</h2>
     <p class="note">Bigger windows give much better pictures: a 0.4 mm nozzle draws about 2.5 lines per millimetre, so a 46 mm window is about 115 lines across. Two large windows beat four small ones. <b>Auto levels</b> (Images tab) stretches each picture to use the full range from thin to thick.</p>
+    <h2>Picture relief</h2>
+    <p class="note"><b>Both</b> (the default) puts the broad shapes of the picture on the outside as a soft cameo you can see and feel, and the sharp edges and fine detail on the inside, where they don't roughen the surface. The light sees the same total thickness either way. <b>Cameo smoothness</b> sets how broad the outside shapes are. <b>All inside</b> gives a smooth outside; <b>All outside</b> gives a crisp cameo but a rougher surface.</p>
+    <h2>Choosing pictures</h2>
+    <p class="note">A lithophane has only about 2 mm between its lightest and darkest, so soft photographic shading (fur, skin, misty backgrounds) washes out when lit. What reads well: a strong outline, a plain background that contrasts with the subject, and the subject filling the frame. Profiles, silhouettes, trees, animals against sky, and bold lettering all work well.</p>
+    <p class="note"><b>Picture style</b> (Images tab): <b>High contrast</b> boosts edges and features and suits most photos. <b>Photo</b> keeps soft tones, for very good pictures and strong lights. <b>Silhouette</b> makes clean light and dark shapes, like a paper cut-out.</p>
     <h2>Steps</h2>
     <p class="note">1. <b>Shape</b>: pick a shell, its size and the light it holds.<br>2. <b>Images</b>: set the number and size of windows and add your pictures.<br>3. <b>Frame</b> and <b>Surface</b>: dress it up, from a plain incised oval to a jeweled egg.<br>4. Click <b>Lit</b> on the right to see it glowing, and <b>Overhang</b> to check it prints.<br>5. Download the parts.</p>
     <h2>Parts</h2>
     <p class="note"><b>Shell</b>: prints collar-down. <b>Light cap</b>: holds the LED tealight and twists into the collar (push in, turn to lock). <b>Top cap</b> (when the top is too steep to print): prints upright on its spigot with thin breakaway fins inside. Snap the fins out with pliers; the outside stays smooth. Glue it onto the shell.</p>
+    <h2>Paddle shapes</h2>
+    <p class="note"><b>Flatten front to back</b> (Shape tab) squashes the shell along the window direction, so two windows sit on broad, flatter faces. Flatter faces show pictures with less curve. The hanging loop turns to face the windows.</p>
     <h2>Overhang limit</h2>
     <p class="note">Ends of the shape that are steeper than the limit become cones at that angle. Folds and facets give each layer corners to build from, so with them on you can try a higher limit (50–55°) and test print.</p>
     <h2>Slicer settings (Creality Print / Orca)</h2>
@@ -192,6 +201,7 @@ dl.st dt{color:var(--mute)}dl.st dd{margin:0;font-weight:600;text-align:right;fo
     • If the shell lifts off the bed, raise <b>Foot flare</b> (Shape tab) or add a 5 mm brim.<br>
     • Layer height 0.12–0.16 mm for the smoothest picture.<br>
     • White or natural PLA or PETG. Translucent white gives the brightest glow.<br>
+    • Supports: <b>off</b>. Small details are kept to 58° or less from vertical, inside the usual slicer support threshold (30° from horizontal), so the slicer shouldn't ask for them.<br>
     • Seam: <b>Aligned</b> or <b>Back</b>, placed between two windows (turn the shell on the plate, or paint the seam). Scattered seams leave blobs on the picture.<br>
     • Slow outer wall (40–60 mm/s) and slow inner walls for a clean picture.</p>
     <p class="note">Brightness: an LED tealight is weak, so keep pictures 0.6–2.0 mm thick (the default). Use 'Bright LED or lamp' (0.8–3.0 mm) only for strong lights.</p>
@@ -209,7 +219,8 @@ dl.st dt{color:var(--mute)}dl.st dd{margin:0;font-weight:600;text-align:right;fo
     • Shapes printed with a true dome top and bottom.</p>
   </section>
   <section data-p="info" hidden>
-    <h2>Litholantern Studio P2</h2>
+    <h2>Litholantern Studio V1.0</h2>
+    <p class="note">First public release.</p>
     <p class="note">Design 3D printable lithophane ornaments and lanterns that glow from inside.</p>
     <h2>Made by</h2>
     <p class="note"><b style="color:var(--ink)">Andrew Rokeby-Thomas</b>: concept, design and testing.<br>
@@ -217,6 +228,11 @@ dl.st dt{color:var(--mute)}dl.st dd{margin:0;font-weight:600;text-align:right;fo
     <p class="note"><b style="color:var(--ink)">Claude</b> (Anthropic): wrote the code, in conversation, from Andrew's direction.</p>
     <h2>History</h2>
     <p class="note">Started 19 December 2026, building on Clay Cutter Studio, Clay Image Press and Block Print Studio. In the 1800s, porcelain lithophanes were set in lanterns and night lights; this is the same idea for a 3D printer.</p>
+    <h2>Versions</h2>
+    <p class="note"><b>V1.0</b> (December 2026, first public release): paddle (flattened, two-sided) shells, steepest detail 58° so slicers don't ask for supports, split picture relief (smooth cameo outside, sharp detail inside), picture styles (High contrast, Photo, Silhouette), advice on choosing pictures, much larger default windows set higher, a Largest windows that fit button.<br>
+    <b>P3</b> (in house): the V1.0 features, under test.<br>
+    <b>P2</b>: text (fonts, text on paths and around windows, printable-size check), bigger default windows, auto levels, one-piece hanging eye with collar, twist-lock with click, foot flare.<br>
+    <b>P1</b>: first test version.</p>
     <h2>Licence</h2>
     <p class="note"><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>. You may use, share and change this tool if you credit Andrew Rokeby-Thomas with a link to artinventing.com, don't sell it, and share changed versions under the same licence.</p>
     <p class="note">The ornaments you design are your own work. The licence doesn't cover them.</p>
@@ -588,6 +604,26 @@ var LLGeom = (function () {
     return prof;
   }
 
+  /* ---------- PADDLE CROSS-SECTION: an ellipse, flattened along the window direction by 'fl'.
+     q(phi): radius at angle phi (unit radius = round shell); A(phi): distance along the surface from the
+     flat face's centre, so pictures and text keep their true size across a flattened face. ---------- */
+  function flatArc(fl) {
+    var n = 2048, T = new Float64Array(n + 1), P0, i;
+    function q(p) { if (!fl) return 1; var c = Math.cos(p), sn = Math.sin(p); return 1 / Math.sqrt(c * c / ((1 - fl) * (1 - fl)) + sn * sn); }
+    var prev = [q(-Math.PI) * Math.cos(-Math.PI), q(-Math.PI) * Math.sin(-Math.PI)];
+    for (i = 1; i <= n; i++) { var p = -Math.PI + i / n * TAU, cur = [q(p) * Math.cos(p), q(p) * Math.sin(p)]; T[i] = T[i - 1] + Math.hypot(cur[0] - prev[0], cur[1] - prev[1]); prev = cur; }
+    P0 = T[n]; var mid = T[n / 2];
+    function A0(p) { var f = (p + Math.PI) / TAU * n, j = Math.min(n - 1, Math.max(0, Math.floor(f))); return T[j] + (T[j + 1] - T[j]) * (f - j) - mid; }
+    function A(p) { var k = Math.floor((p + Math.PI) / TAU); return A0(p - k * TAU) + k * P0; }
+    // distance from the face centre to where the surface has turned by psi (radians); the face is the flat side
+    function faceArc(psi) {
+      var m = 1 - fl, t1 = Math.atan(Math.tan(Math.min(psi, 1.5)) / m), acc = 0, N2 = 400;
+      for (var j = 0; j < N2; j++) { var t = (j + 0.5) / N2 * t1; acc += Math.sqrt(m * m * Math.sin(t) * Math.sin(t) + Math.cos(t) * Math.cos(t)) * t1 / N2; }
+      return acc;
+    }
+    return { q: q, A: A, per: P0, faceArc: faceArc };
+  }
+
   /* ---------- 3. WINDOWS (image areas) ---------- */
   // signed distance (mm) to the window outline: negative inside
   function winSDF(shape, x, y, a, b) {
@@ -694,14 +730,14 @@ var LLGeom = (function () {
   }
   // u,v 0..1 across the window; returns brightness 0..1 (1 = light = thin wall)
   // Each picture carries its own crop: cz = zoom (above 1 = closer), cx, cy = picture point at the window centre
-  function sampleImg(img, u, v, fit, wa) {
+  function sampleImg(img, u, v, fit, wa, arr) {
     if (!img) return 0.5;
     var sp = fitSpan(fit, img.w / img.h, wa), z = img.cz || 1,
       cx = img.cx == null ? 0.5 : img.cx, cy = img.cy == null ? 0.5 : img.cy;
     u = cx + (u - 0.5) * sp[0] / z; v = cy + (v - 0.5) * sp[1] / z;
     if (u < 0 || u > 1 || v < 0 || v > 1) return 1;      // outside the picture: thin and bright
     var x = u * (img.w - 1), y = v * (img.h - 1), x0 = Math.floor(x), y0 = Math.floor(y),
-      x1 = Math.min(x0 + 1, img.w - 1), y1 = Math.min(y0 + 1, img.h - 1), fx = x - x0, fy = y - y0, d = img.data, W = img.w;
+      x1 = Math.min(x0 + 1, img.w - 1), y1 = Math.min(y0 + 1, img.h - 1), fx = x - x0, fy = y - y0, d = arr || img.data, W = img.w;
     return (d[y0 * W + x0] * (1 - fx) + d[y0 * W + x1] * fx) * (1 - fy) + (d[y1 * W + x0] * (1 - fx) + d[y1 * W + x1] * fx) * fy;
   }
 
@@ -709,8 +745,14 @@ var LLGeom = (function () {
   function makeSurface(P, prof, imgs) {
     var L = prof.L, L0 = prof.L, nf = P.facets | 0, fold = P.fold, tile = P.tile;
     var wins = [], nw = P.winN | 0;
+    // PADDLE: flatten the shell front to back (along the window direction), so the windows sit on the
+    // flattest faces. 'flat' 0 = round, 0.5 = half as deep as wide. Faded in above the round collar.
+    var fl = clamp(P.flat || 0, 0, 0.7), flA = (P.winRot || 0) * Math.PI / 180, FA = flatArc(fl);
+    function flatFac(th, z) { if (!fl) return 1; return 1 - (1 - FA.q(th - flA)) * smooth(L.hc, L.hc + 12, z); }
+    // distance (mm) along the surface from angle thC to angle th, on a shell of round radius rr
+    function arcX(thC, th, rr) { var p0 = thC - flA; return (FA.A(p0 + wrapA(th - thC)) - FA.A(p0)) * rr; }
     var zc = prof.zeq + P.winY, sc = prof.s(zc), rC = prof.r(zc);
-    for (var k = 0; k < nw; k++) wins.push({ th: (P.winRot * Math.PI / 180) + k * TAU / nw, img: imgs.length ? imgs[k % imgs.length] : null });
+    for (var k = 0; k < nw; k++) { var thk = (P.winRot * Math.PI / 180) + k * TAU / nw; wins.push({ th: thk, rC: rC * flatFac(thk, zc), rR: rC, img: imgs.length ? imgs[k % imgs.length] : null }); }
     var a = P.winW / 2, b = P.winH / 2, fw = P.frame === 'none' ? 0 : P.frameW, quiet = fw + 1.5;
     // TEXT LABELS: each has a height map (R) in its own flat mm coordinates, placed by angle and height
     var texts = (P._text || []).filter(function (t) { return t.R && t.R.w; }).map(function (t) {
@@ -733,11 +775,11 @@ var LLGeom = (function () {
 
     // returns [Ro, Ri, wallThicknessNormal]
     function at(th, z, lockInner) {
-      var r = prof.r(z), s = prof.s(z), k = Math.sqrt(1 + Math.pow(prof.slope(z), 2));
+      var r = prof.r(z) * flatFac(th, z), s = prof.s(z), k = Math.sqrt(1 + Math.pow(prof.slope(z), 2));
       // window distance
       var dmin = 1e9, wi = null, wx = 0, wy = 0;
       for (var q = 0; q < wins.length; q++) {
-        var x = wrapA(th - wins[q].th) * rC, y = s - sc, d = winSDF(P.winShape, x, y, a, b);
+        var x = arcX(wins[q].th, th, wins[q].rR), y = s - sc, d = winSDF(P.winShape, x, y, a, b);
         if (d < dmin) { dmin = d; wi = wins[q]; wx = x; wy = y; }
       }
       // facets: polygon cross-section (corners on the circle), optional twist; a flat face is centred on window 1
@@ -748,7 +790,7 @@ var LLGeom = (function () {
       // FLAT WINDOW PANEL: each window and its frame sit on one flat face, so facets never cut through a frame.
       // Used whenever there are facets, or when 'Flat panel behind windows' is on.
       if (wi && (nf >= 3 || P.winFlat)) {
-        var dth = wrapA(th - wi.th), phw = Math.min(1.1, (a + fw + 2) / rC);
+        var dth = wrapA(th - wi.th), phw = Math.min(1.1, (a + fw + 2) / wi.rC);
         if (Math.abs(dth) < Math.PI / 2) {
           var Rp = r * Math.cos(phw) / Math.cos(dth), wp = 1 - smooth(quiet + 0.5, quiet + 4, dmin);
           wp *= smooth(L.hc + 1, L.hc + 5, z);
@@ -758,7 +800,7 @@ var LLGeom = (function () {
       // text: raised height (mm), incised depth (mm), glow (0..1), and a halo that keeps patterns off the letters
       var tR = 0, tI = 0, tG = 0, halo = 0;
       for (var q2 = 0; q2 < texts.length; q2++) {
-        var T = texts[q2], smp = LLTextSample(T.R, wrapA(th - T.thC) * T.rT, s - T.sC);
+        var T = texts[q2], smp = LLTextSample(T.R, arcX(T.thC, th, T.rT), s - T.sC);
         if (!smp) continue;
         var md = T.L.mode, dep = T.L.depth;
         if (md === 'glow') tG = Math.max(tG, smp[0]); else if (md === 'cut') tI = Math.max(tI, dep * smp[0]); else tR = Math.max(tR, dep * smp[0]);
@@ -784,6 +826,15 @@ var LLGeom = (function () {
         t = t + (P.wall - t) * smooth(-fe, 0, dmin);
         t = Math.min(P.tMax + 1, t + tR); t = t - (t - P.tMin) * Math.min(1, tG + tI / Math.max(0.3, P.tMax - P.tMin));
         if (P.relief === 'outside') { Ri = Rb - k * P.tMax; Ro = Ri + k * t; }
+        else if (P.relief === 'split' && wi.img && wi.img.smooth) {
+          // SPLIT: the smooth, broad part of the picture is a soft cameo on the outside, and the sharp
+          // detail is on the inside. Total thickness (what the light sees) is unchanged.
+          var brS = sampleImg(wi.img, u, v, P.fit, a / b, wi.img.smooth);
+          var tS = P.tMin + (1 - brS) * (P.tMax - P.tMin);
+          tS = tS + (P.wall - tS) * smooth(-fe, 0, dmin);
+          Ro = Rb + k * (tS - P.wall) * (P.splitShare == null ? 1 : P.splitShare);
+          Ri = Ro - k * t;
+        }
         else Ri = Rb - k * t;
         // soften the very edge of the window into the frame
       } else {
@@ -976,6 +1027,7 @@ var LLGeom = (function () {
       if (u < cw + cb) return Rc0 + cw;                 // band
       var top = Rc0 + cw - (u - cw - cb); return top > 0 ? top : -1;   // 45 degree chamfer back in
     }
+    var beta = ((P.winRot || 0) - 90) * Math.PI / 180, cb = Math.cos(beta), sb = Math.sin(beta);
     function f(x, y, z) {
       // the tip: the shell's own outer surface (RoFn, facets and all), cut off 'depth' below the point.
       // A hair inside it, so where the two meet there is no step.
@@ -984,17 +1036,19 @@ var LLGeom = (function () {
       if (hgt < 0) cone = Math.hypot(r, hgt);
       cone = Math.max(cone, (apex - depth) - z);
       // the loop's centre line: two legs and the top arc
-      var d2 = Math.min(segD(x, z, 0, zb, Lt[0], Lt[1]), segD(x, z, 0, zb, Rt[0], Rt[1]));
-      var ax = x, az = z - zc, ang = Math.atan2(az, ax);
+      // the loop lies in the plane facing the windows (so from the front you look through its hole)
+      var xr = x * cb + y * sb, yr = -x * sb + y * cb;
+      var d2 = Math.min(segD(xr, z, 0, zb, Lt[0], Lt[1]), segD(xr, z, 0, zb, Rt[0], Rt[1]));
+      var ax = xr, az = z - zc, ang = Math.atan2(az, ax);
       if (ang > -Math.PI * 0.75 && ang < -Math.PI * 0.25) d2 = Math.min(d2, Math.hypot(ax - R * Math.cos(-Math.PI * 0.25), az - R * Math.sin(-Math.PI * 0.25)), Math.hypot(ax - R * Math.cos(-Math.PI * 0.75), az - R * Math.sin(-Math.PI * 0.75)));
       else d2 = Math.min(d2, Math.abs(Math.hypot(ax, az) - R));
-      var loop = Math.hypot(d2, y) - rr;
+      var loop = Math.hypot(d2, yr) - rr;
       var cR = collarR(z), collar = cR < 0 ? 1e3 : (r - cR) * S2;
       collar = Math.max(collar, cz0 - z);
       return smin(smin(cone, loop, kF), collar, 0.5);
     }
-    var ext = R + rr + kF + 1, ey = rr + kF + 1;
-    return sdfMesh(f, [-ext, -ey, apex - depth - 0.6], [ext, ey, zc + R + rr + 1], res || 0.3);
+    var ext = R + rr + kF + 1;
+    return sdfMesh(f, [-ext, -ext, apex - depth - 0.6], [ext, ext, zc + R + rr + 1], res || 0.3);
   }
   // breakaway support fin: a thin wall standing on the bed, top edge following a curve
   function fin(th, pts, thick) {      // pts: [[rho, ztop], ...] rho increasing
@@ -1186,7 +1240,25 @@ var LLGeom = (function () {
     for (var t = 0; t < I.length; t += 3) { var a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3;
       v += p[a] * (p[b + 1] * p[c + 2] - p[b + 2] * p[c + 1]) - p[a + 1] * (p[b] * p[c + 2] - p[b + 2] * p[c]) + p[a + 2] * (p[b] * p[c + 1] - p[b + 1] * p[c]); }
     return v / 6; }
-  return { fitSpan: fitSpan, volume: volume, SHAPES: SHAPES, buildProfile: buildProfile, build: build, toSTL: toSTL, checkClosed: checkClosed, bounds: bounds,
+  // LARGEST WINDOWS THAT FIT: the band of the shell that is at least 'full' x its widest radius, less room for
+  // the frame, gives the height; the share of the circumference per window gives the width. Returns mm values
+  // for winW, winH and winY (winY = centre height relative to the widest point, as the Images tab uses).
+  function bestWindows(P, full) {
+    var prof = buildProfile(P); if (prof.err) return null;
+    full = full || 0.72;
+    // below the widest point the shell curves under quickly (and the light cap is there), so stop at 'full';
+    // above it the window may run further up the taper, down to 0.55 of the widest radius
+    var L = prof.L, fw = (P.frame === 'none' ? 0 : P.frameW) + 2.5, zA = null, zB = null;
+    var zTop = prof.topMode === 'cap' ? prof.zt - 2 : prof.zt;
+    for (var z = L.hc + 2; z < zTop; z += 0.25) { var lim = prof.Req * (z < prof.zeq ? full : 0.55); if (prof.r(z) >= lim) { if (zA == null) zA = z; zB = z; } }
+    if (zA == null) return null;
+    var sA = prof.s(zA) + fw, sB = prof.s(zB) - fw, h = sB - sA;
+    var zc = prof.zAtS((sA + sB) / 2), rc = prof.r(zc), n = Math.max(1, P.winN | 0), FA = flatArc(clamp(P.flat || 0, 0, 0.7));
+    // share of the way round per window, no more than about 85 degrees of curve, and taller than wide
+    var w = Math.min(FA.per * rc / n - 2 * fw - 3, 2 * FA.faceArc(0.75) * rc, h * 0.9);
+    return { winW: Math.max(20, Math.floor(w)), winH: Math.max(20, Math.floor(h)), winY: Math.round((zc - prof.zeq) * 2) / 2 };
+  }
+  return { bestWindows: bestWindows, fitSpan: fitSpan, volume: volume, SHAPES: SHAPES, buildProfile: buildProfile, build: build, toSTL: toSTL, checkClosed: checkClosed, bounds: bounds,
     lockDims: lockDims, revolve: revolve, torus: torus, hangLoop: hangLoop, hanger: hanger, fin: fin };
 })();
 if (typeof module !== 'undefined') module.exports = LLGeom;
@@ -1199,7 +1271,7 @@ if (typeof module !== 'undefined') module.exports = LLGeom;
    ===================================================================================== */
 {
 'use strict';
-const APP_VERSION = 'P2';
+const APP_VERSION = 'V1.0';   // first public release (December 2026)
 // mm between points in the on-screen preview (downloads use the Detail setting); finer for smaller pieces
 const previewRes = () => Math.min(0.7, Math.max(0.4, P.D / 190));
 const $ = id => document.getElementById(id);
@@ -1217,9 +1289,9 @@ const DEFAULTS = {
   shape: 'teardrop', D: 90, Hr: 1.45, limit: 45, top: 'point', hanger: true, hangR: 5, hangT: 3.6, fins: 6, light: 38, lightD: 38,
   facets: 0, twist: 0, fold: 'none', foldN: 12, foldH: 12, foldD: 1.5,
   tile: 'none', tileS: 8, tileD: 0.6, tileLW: 1.2, tileMode: 'raised', wall: 1.4, foot: 4, minWall: 0.8,
-  winN: 2, winW: 46, winH: 56, winY: 6, winRot: 0, winShape: 'oval', fit: 'cover',
-  glow: 'tealight', tMin: 0.6, tMax: 2.4, relief: 'inside', autoLevels: true, bright: 0, contrast: 0, gamma: 1, invert: false,
-  frame: 'ogee', frameW: 5, frameH: 1.6, feather: 2, detailLimit: 65, lockClr: 0.2, detent: true, winFlat: false, lightA: -35, texts: []
+  winN: 2, winW: 65, winH: 78, winY: 12.5, winRot: 0, winShape: 'oval', fit: 'cover',
+  glow: 'tealight', tMin: 0.6, tMax: 2.4, relief: 'split', splitR: 3, autoLevels: true, picStyle: 'contrast', picAmt: 1.5, bright: 0, contrast: 0, gamma: 1, invert: false,
+  frame: 'ogee', frameW: 5, frameH: 1.6, feather: 2, detailLimit: 58, flat: 0, lockClr: 0.2, detent: true, winFlat: false, lightA: -35, texts: []
 };
 /* ---------- picture thickness for each kind of light (mm) ---------- */
 const GLOW = { tealight: { tMin: 0.6, tMax: 2.4, wall: 1.4 }, bright: { tMin: 0.8, tMax: 3.0, wall: 2.0 } };
@@ -1227,6 +1299,7 @@ const GLOW = { tealight: { tMin: 0.6, tMax: 2.4, wall: 1.4 }, bright: { tMin: 0.
 /* ---------- PRESETS (change only what differs from DEFAULTS) ---------- */
 const PRESETS = [
   { name: 'Teardrop, 3 ogee windows (one piece)', p: {} },
+  { name: 'Paddle, two-sided (flattened egg)', p: { shape: 'egg', Hr: 1.3, flat: 0.45, winN: 2, winW: 73, winH: 81, winY: 11, frame: 'ogee', tile: 'diamond', tileS: 8 } },
   { name: 'Ball with separate top cap', p: { shape: 'sphere', Hr: 1.0, top: 'cap', winW: 36, winH: 42, winY: 0 } },
   { name: 'Simple: one incised oval', p: { shape: 'sphere', Hr: 1.0, winY: 0, winN: 1, winW: 44, winH: 50, frame: 'groove', frameW: 3, frameH: 0.8, top: 'point', D: 78 } },
   { name: 'Jeweled egg', p: { shape: 'egg', Hr: 1.3, top: 'cap', winY: 0, D: 82, winN: 4, winW: 30, winH: 40, frame: 'double', frameW: 5, frameH: 1.8, tile: 'jewels', tileS: 9, tileD: 1.2, fold: 'none' } },
@@ -1244,6 +1317,8 @@ const F = {
     { id: 'shape', l: 'Shape', sel: SHAPE_OPTS },
     { id: 'D', l: 'Widest point', min: 44, max: 220, step: 1, u: ' mm' },
     { id: 'Hr', l: 'Height (× width, before trimming)', min: 0.8, max: 1.8, step: 0.05, u: '×' },
+    { id: 'flat', l: 'Flatten front to back (paddle)', min: 0, max: 0.6, step: 0.05, u: '', fmt: v => v ? Math.round((1 - v) * 100) + '% deep' : 'round' },
+    { note: 'Flattens the shell along the window direction, so two windows sit on broad, flatter faces like a paddle or pendant. Then press Largest windows that fit (Images tab).' },
     { h: 'Printing angle' },
     { id: 'limit', l: 'Overhang limit', min: 35, max: 70, step: 1, u: '°' },
     { note: 'Parts of the shape steeper than this become cones. 45° is safe; with folds or facets try 50–55°.' },
@@ -1289,15 +1364,17 @@ const F = {
   'f-win': [
     { id: 'winN', l: 'Number of windows', min: 0, max: 8, step: 1, u: '' },
     { id: 'winShape', l: 'Window shape', sel: [['oval', 'Oval'], ['round', 'Rounded rectangle'], ['rect', 'Rectangle'], ['arch', 'Arch'], ['diamond', 'Diamond']] },
-    { id: 'winW', l: 'Width', min: 10, max: 160, step: 1, u: ' mm' },
-    { id: 'winH', l: 'Height', min: 10, max: 200, step: 1, u: ' mm' },
-    { id: 'winY', l: 'Move up or down', min: -40, max: 40, step: 0.5, u: ' mm' },
+    { id: 'winW', l: 'Width', min: 30, max: 200, step: 1, u: ' mm' },
+    { id: 'winH', l: 'Height', min: 30, max: 240, step: 1, u: ' mm' },
+    { id: 'winY', l: 'Move up or down', min: -60, max: 60, step: 0.5, u: ' mm' },
     { id: 'winRot', l: 'Turn around', min: 0, max: 360, step: 5, u: '°' },
     { id: 'winFlat', l: 'Flat panel behind each window (always on with facets)', chk: 1 }
   ],
   'f-img': [
     { h: 'Picture to thickness' },
     { id: 'fit', l: 'Starting fit', sel: [['cover', 'Fill the window (crop)'], ['contain', 'Show all of it'], ['stretch', 'Stretch to fit']] },
+    { id: 'picStyle', l: 'Picture style', sel: [['contrast', 'High contrast (best for most photos)'], ['photo', 'Photo (soft tones)'], ['silhouette', 'Silhouette (light and dark only)']] },
+    { id: 'picAmt', l: 'Contrast boost', min: 0.3, max: 3, step: 0.1, u: '×', show: () => P.picStyle === 'contrast' },
     { id: 'autoLevels', l: 'Auto levels (use the full light-to-dark range)', chk: 1 },
     { id: 'bright', l: 'Brightness', min: -0.5, max: 0.5, step: 0.01, u: '' },
     { id: 'contrast', l: 'Contrast', min: -0.5, max: 1, step: 0.01, u: '' },
@@ -1307,7 +1384,8 @@ const F = {
     { id: 'tMin', l: 'Thinnest (brightest)', min: 0.4, max: 2, step: 0.05, u: ' mm' },
     { id: 'tMax', l: 'Thickest (darkest)', min: 1.5, max: 5, step: 0.1, u: ' mm' },
     { id: 'feather', l: 'Edge blend (picture into wall)', min: 0.5, max: 5, step: 0.1, u: ' mm' },
-    { id: 'relief', l: 'Picture relief faces', sel: [['inside', 'Inside (smooth outside)'], ['outside', 'Outside (you can feel it)']] }
+    { id: 'relief', l: 'Picture relief', sel: [['split', 'Both: smooth cameo outside, sharp detail inside'], ['inside', 'All inside (smooth outside)'], ['outside', 'All outside (you can feel it)']] },
+    { id: 'splitR', l: 'Cameo smoothness', min: 1, max: 10, step: 0.5, u: ' mm', show: () => P.relief === 'split' }
   ],
   'f-frame': [
     { id: 'frame', l: 'Frame', sel: [['none', 'No frame'], ['groove', 'Incised line'], ['band', 'Flat band'], ['bead', 'Bead (half round)'], ['ogee', 'Ogee moulding'], ['double', 'Double bead'], ['step', 'Stepped']] },
@@ -1339,7 +1417,7 @@ function syncFields() {
   allFields().forEach(f => {
     const el = $('c_' + f.id); if (!el) return;
     if (f.chk) el.checked = !!P[f.id]; else el.value = P[f.id];
-    const o = $('o_' + f.id); if (o) o.textContent = fmt(P[f.id], f.step) + (f.u || '');
+    const o = $('o_' + f.id); if (o) o.textContent = f.fmt ? f.fmt(P[f.id]) : fmt(P[f.id], f.step) + (f.u || '');
     if (f.show) el.closest('.fld').hidden = !f.show();
   });
 }
@@ -1357,9 +1435,9 @@ function bindFields() {
       if (['tMin', 'tMax', 'wall'].includes(f.id)) P.glow = 'custom';
       if (f.id === 'shape') { const S = LLGeom.SHAPES[P.shape]; P.Hr = S.hd; if (S.facets) P.facets = S.facets; else if (prevShape === 'globe') P.facets = 0; }
       prevShape = P.shape;
-      if (['bright', 'contrast', 'gamma', 'invert', 'autoLevels'].includes(f.id)) IMGS.forEach(processImg);
+      if (['bright', 'contrast', 'gamma', 'invert', 'autoLevels', 'picStyle', 'picAmt'].includes(f.id)) IMGS.forEach(processImg);
       syncFields(); schedule();
-      if (['winW', 'winH', 'winShape', 'winN', 'fit', 'bright', 'contrast', 'gamma', 'invert', 'autoLevels'].includes(f.id)) drawCrop();
+      if (['winW', 'winH', 'winShape', 'winN', 'fit', 'bright', 'contrast', 'gamma', 'invert', 'autoLevels', 'picStyle', 'picAmt'].includes(f.id)) { drawCrop(); renderThumbs(); }
       if (['winW', 'winH', 'winN', 'frame', 'frameW'].includes(f.id)) txStatus();
     });
   });
@@ -1376,6 +1454,17 @@ function doUndo(back) {
 }
 
 /* ---------- pictures ---------- */
+// fast blur (box blur, run twice), for local contrast and smoothing; r in pixels
+function boxBlur(src, W, H, r) {
+  let a = Float32Array.from(src), b = new Float32Array(src.length);
+  for (let pass = 0; pass < 2; pass++) {
+    for (let y = 0; y < H; y++) { let acc = 0, row = y * W; for (let x = -r; x <= r; x++) acc += a[row + Math.min(W - 1, Math.max(0, x))];
+      for (let x = 0; x < W; x++) { b[row + x] = acc / (2 * r + 1); acc += a[row + Math.min(W - 1, x + r + 1)] - a[row + Math.max(0, x - r)]; } }
+    for (let x = 0; x < W; x++) { let acc = 0; for (let y = -r; y <= r; y++) acc += b[Math.min(H - 1, Math.max(0, y)) * W + x];
+      for (let y = 0; y < H; y++) { a[y * W + x] = acc / (2 * r + 1); acc += b[Math.min(H - 1, y + r + 1) * W + x] - b[Math.max(0, y - r) * W + x]; } }
+  }
+  return a;
+}
 function processImg(im) {   // grey 0..1 with auto levels, brightness, contrast, mid-tones, invert
   const g = im.raw, out = new Float32Array(g.length), c = 1 + P.contrast;
   // AUTO LEVELS: stretch so the darkest 1% prints thickest and the lightest 1% thinnest,
@@ -1388,11 +1477,35 @@ function processImg(im) {   // grey 0..1 with auto levels, brightness, contrast,
     acc = 0; for (let k = 255; k >= 0; k--) { acc += hist[k]; if (acc > cut) { a1 = k; break; } }
     if (a1 - a0 > 8) { lo = a0 / 255; hi = a1 / 255; }
   }
+  // PICTURE STYLE, applied to the levelled picture:
+  //  contrast:   local contrast boost, so edges and features stand out even where the photo is mid-grey
+  //              (each point is pushed away from the average of its surroundings), then a gentle S-curve
+  //  silhouette: light and dark only, split at the best threshold for this picture (Otsu's method)
+  //  photo:      left as it is
+  const W = im.w, H = im.h, n = g.length, lev = new Float32Array(n);
+  for (let i = 0; i < n; i++) lev[i] = Math.min(1, Math.max(0, (g[i] - lo) / (hi - lo)));
+  let src = lev;
+  if (P.picStyle === 'contrast' || P.picStyle === 'silhouette') {
+    const r = Math.max(2, Math.round(Math.max(W, H) * (P.picStyle === 'contrast' ? 0.05 : 0.004))), bl = boxBlur(lev, W, H, r);
+    src = new Float32Array(n);
+    if (P.picStyle === 'contrast') {
+      const k = P.picAmt == null ? 1.5 : P.picAmt;
+      for (let i = 0; i < n; i++) { let v = lev[i] + k * (lev[i] - bl[i]); v = Math.min(1, Math.max(0, v)); src[i] = v * v * (3 - 2 * v) * 0.6 + v * 0.4; }
+    } else {
+      const hist = new Float64Array(256); for (let i = 0; i < n; i++) hist[Math.round(bl[i] * 255)]++;
+      let sum = 0; for (let t = 0; t < 256; t++) sum += t * hist[t];
+      let sB = 0, wB = 0, best = 0, thr = 128;
+      for (let t = 0; t < 256; t++) { wB += hist[t]; if (!wB) continue; const wF = n - wB; if (!wF) break; sB += t * hist[t];
+        const mB = sB / wB, mF = (sum - sB) / wF, between = wB * wF * (mB - mF) * (mB - mF); if (between > best) { best = between; thr = t; } }
+      const T = thr / 255;
+      for (let i = 0; i < n; i++) src[i] = Math.min(1, Math.max(0, (bl[i] - T) * 12 + 0.5));   // crisp, with a hair of softening on the edge
+    }
+  }
   for (let i = 0; i < g.length; i++) {
-    let v = ((g[i] - lo) / (hi - lo) - 0.5) * c + 0.5 + P.bright;
+    let v = (src[i] - 0.5) * c + 0.5 + P.bright;
     v = Math.min(1, Math.max(0, v)); v = Math.pow(v, P.gamma); if (P.invert) v = 1 - v; out[i] = v;
   }
-  im.data = out;
+  im.data = out; im.dataVer = (im.dataVer || 0) + 1;
 }
 function imgFromCanvas(cv, name, src) {
   const ctx = cv.getContext('2d'), d = ctx.getImageData(0, 0, cv.width, cv.height).data, raw = new Float32Array(cv.width * cv.height);
@@ -1564,6 +1677,11 @@ cv.addEventListener('wheel', e => { e.preventDefault(); orbit.dist *= Math.exp(e
 function geomP() {   // settings as the geometry engine wants them
   const S = LLGeom.SHAPES[P.shape] || LLGeom.SHAPES.sphere;
   const G = Object.assign({}, P, { H: P.D * P.Hr, lightD: P.light ? P.light : P.lightD });
+  if (P.relief === 'split') IMGS.forEach(im => {
+    const sp = LLGeom.fitSpan(P.fit, im.w / im.h, P.winW / P.winH), pxPerMM = (im.w * sp[0] / (im.cz || 1)) / Math.max(10, P.winW);
+    const r = Math.max(1, Math.round(P.splitR * pxPerMM)), key = r + ':' + im.data.length + ':' + (im.dataVer || 0);
+    if (im.smoothKey !== key) { im.smooth = boxBlur(im.data, im.w, im.h, r); im.smoothKey = key; }
+  });
   G._text = (P.texts || []).filter(t => (t.text || '').trim()).map(t => { const L = fullLabel(t); try { return { label: L, R: LLText.raster(L) }; } catch (e) { return null; } }).filter(Boolean);
   return G;
 }
@@ -1659,7 +1777,7 @@ function showStats(r, ms) {
   if (P.top === 'cap' && pr.topMode === 'point') w.push(`<div class="ok">This shape never gets too steep at the top, so it prints in one piece.</div>`);
   if (P.limit > 50 && P.fold === 'none' && !P.facets) w.push(`<div class="warn">Overhang limit is above 50° with no folds or facets. Test print before relying on it.</div>`);
   if (P.winN && P.winW > Math.PI * 2 * pr.Req / P.winN - P.frameW * 2 - 2) w.push(`<div class="warn">The windows are wider than the space around the shell; they overlap.</div>`);
-  if (P.winN && P.winW < 40) w.push(`<div class="warn">Windows narrower than about 40 mm lose picture detail: a 0.4 mm nozzle draws only about ${Math.round(P.winW / 0.4)} lines across. Fewer, bigger windows look better.</div>`);
+  if (P.winN && P.winW < 40) w.push(`<div class="warn">Windows narrower than about 40 mm lose picture detail: a 0.4 mm nozzle draws only about ${Math.round(P.winW / 0.4)} lines across. Try <b>Largest windows that fit</b> on the Images tab.</div>`);
   if (P.tMin < 0.5) w.push(`<div class="warn">Thinnest wall under 0.5 mm may print with gaps on a 0.4 mm nozzle.</div>`);
   if (P.tMax > 2.4 && P.light && P.light <= 45) w.push(`<div class="warn">Pictures thicker than about 2.4 mm look dark with an LED tealight. Use 'Thickness set for: LED tealight'.</div>`);
   (P.texts || []).forEach(t => { const L = fullLabel(t); if (!(L.text || '').trim()) return; try { const R = LLText.raster(L); if (!L.keep && R.thinRaw < L.minStroke) w.push(`<div class="warn">Text "${txEsc(L.text)}" is too thin to print. Fix it on the Text tab.</div>`); } catch (e) {} });
@@ -1782,7 +1900,7 @@ async function download(key, btn) {
 /* ---------- saving designs ---------- */
 function projectJSON() { return JSON.stringify({ app: 'Litholantern Studio', version: APP_VERSION, name: $('dname').value, settings: P, pictures: IMGS.filter(i => !i.sample).map(i => ({ name: i.name, src: i.src, cz: i.cz || 1, cx: i.cx == null ? 0.5 : i.cx, cy: i.cy == null ? 0.5 : i.cy })) }); }
 let saveT = 0;
-function save() { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem('litholantern-p2', projectJSON()); } catch (e) { try { localStorage.setItem('litholantern-p2', JSON.stringify({ name: $('dname').value, settings: P, pictures: [] })); } catch (e2) {} } }, 500); }
+function save() { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem('litholantern-v1', projectJSON()); } catch (e) { try { localStorage.setItem('litholantern-v1', JSON.stringify({ name: $('dname').value, settings: P, pictures: [] })); } catch (e2) {} } }, 500); }
 async function loadProject(j) {
   P = Object.assign({}, DEFAULTS, j.settings || {}); $('dname').value = j.name || 'My ornament';
   IMGS = [];
@@ -1826,10 +1944,17 @@ $('dname').addEventListener('input', save);
 $('lightA').addEventListener('input', e => { lightA = +e.target.value; $('lightAo').textContent = (lightA > 0 ? 'right ' : lightA < 0 ? 'left ' : '') + Math.abs(lightA) + '°'; aimLights(); });
 aimLights();
 
+$('bFitWin').onclick = () => {
+  const b = LLGeom.bestWindows(geomP());
+  if (!b) { toast('No room for windows on this shape.'); return; }
+  pushUndo(); Object.assign(P, b); syncFields(); drawCrop(); schedule();
+  toast(`Windows set to ${b.winW} × ${b.winH} mm`);
+};
+
 /* ---------- start ---------- */
 renderFields(); bindFields();
 (async () => {
-  let j = null; try { j = JSON.parse(localStorage.getItem('litholantern-p2') || localStorage.getItem('litholantern-p2dev') || localStorage.getItem('litholantern-p1') || 'null'); } catch (e) {}
+  let j = null; try { j = JSON.parse(localStorage.getItem('litholantern-v1') || localStorage.getItem('litholantern-p3') || localStorage.getItem('litholantern-p2') || localStorage.getItem('litholantern-p2dev') || localStorage.getItem('litholantern-p1') || 'null'); } catch (e) {}
   if (j) await loadProject(j);
   else { try { IMGS = []; for (const [u, n] of SAMPLE_PICTURES) { const im = await loadImageURL(u, n); im.sample = true; IMGS.push(im); } } catch (e) { IMGS = [samplePicture()]; } renderThumbs(); rebuild(); fitView(); }
   resize();
