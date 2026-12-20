@@ -10,6 +10,7 @@ Each tool is a single HTML file. Open it in any web browser, or save it and use 
 | [Clay Cutter Studio](clay-cutter-studio/) | 3D-printable cutters and tessellating tile cutters for polymer clay | P1.2 |
 | [Clay Image Press](clay-image-press/) | Texture trays and rollers for polymer clay, from a picture | P1.1 |
 | [Block Print Studio](block-print-studio/) | 3D-printable block printing plates, like lino or woodcut blocks | P1 |
+| [Lithophane Studio](lithophane-studio/) | Lithophane picture plates, standing or hanging, and card-tile curtains | P1 |
 | [Litholantern Studio](litholantern-studio/) | Lithophane ornaments and lanterns that glow when lit from inside | P1 |
 
 All of these are in testing ("P" versions). Expect rough edges.
